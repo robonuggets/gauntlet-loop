@@ -28,7 +28,7 @@ Then in your agent:
 /gauntlet-loop build me a pricing page for my SaaS
 ```
 
-It offers you 2 or 3 quality bars to aim at, you pick one, and it hands back a single prompt you paste into a fresh session.
+It offers you 2 or 3 quality bars to aim at; you pick one, and it hands back a single prompt you paste into a fresh session.
 
 ## What's included
 
