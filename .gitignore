@@ -1,0 +1,4 @@
+# Rust build artifacts for the migration tool
+/skills/migrate/scripts/target/
+
+.DS_Store
