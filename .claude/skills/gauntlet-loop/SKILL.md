@@ -68,11 +68,32 @@ Rules for what you fill in:
 - Bake the bar in as a concrete, fetchable thing. URL, product name, repo, title.
 - Add a budget or cost ceiling line **only if the user named one**. No default cap.
 - Add tool names only if the goal needs them (image or video generation, a browser, a deploy target).
+- If the goal needs assets — games, 3D, anything visual — add the asset line from the Assets section. It is the one extra line that earns its place.
 - Everything else stays out. No architecture, no file layout, no decomposition, no round count, no stack choice unless the user demanded it. The agent decides those, and it decides better than a spec written before the work started.
+
+## Assets
+
+Against a shipped title or a real product, hand-built assets lose every round. An agent left alone will draw a character in canvas code, write SVG paths for icons, fake a texture with gradients — and the critic will keep failing the piece without ever naming why, because the gap is not the design, it is the asset. The loop grinds forever on the wrong variable.
+
+Five rules:
+
+- **If a real asset exists, use it. Never build from scratch in code what a library already has.** The agent chooses the assets — that is builder work, not prompt work.
+- **Pick the bar and the asset shelf together, at step 2.** A bar whose assets cannot be sourced is a bar the critic never lets you pass, and it will name every gap except the real one. If the bar demands photoreal AAA characters, the no-account shelf cannot reach it — say so when offering bars, and offer a bar the shelf can reach alongside it.
+- **No source that requires an account or login.** An agent cannot sign in.
+- **One source per style domain.** A game built inside one Kenney kit beats one mixing three "better" sources, because the critic judges cohesion against the bar and cohesion always wins.
+- **Greybox is legitimate while judging feel, layout and pacing; it is a loss while judging art, readability or juice.** Pieces are judged separately, so the rule splits by piece.
+
+When the goal needs assets, read `references/assets.md` in this skill's directory — the verified directory of no-account sources, agent-drivable endpoints, licences, and fetch quirks. The generated prompt names only the three to six sources its goal type needs, because the fresh agent will not have that file. Shape of the line:
+
+```
+Use real assets from known good CC0 and open sources that need no account - [3-6 SOURCES FROM THE DIRECTORY]. If an asset exists, use it; never build from scratch in code what a library already has. Stay inside one style. The critic fails any art piece still running on hand-coded stand-ins.
+```
+
+A writing goal gets none of this.
 
 ## Length and voice
 
-Short. Around 120 to 180 words. If the prompt needs a heading to stay readable, it is too long.
+Short. Around 120 to 180 words, or up to about 220 when the asset line is in. If the prompt needs a heading to stay readable, it is too long.
 
 Plain sentences. No bullet lists inside the prompt. It should read like someone telling an agent what perfect looks like and refusing to accept less.
 
@@ -96,6 +117,8 @@ The bar is Nike's current running campaign page. Screenshot it at desktop and mo
 Break this into the smallest pieces that can be improved and judged on their own - hero, motion, type, colour, imagery, interaction, mobile. For each piece, fan out a builder and a separate critic with fresh context. The critic opens the real page in a browser, puts our screenshot next to Nike's blind with the labels stripped, says which is better, and names the single biggest remaining gap. Then it goes back to the builder.
 
 The critic should be a harsh critic. Praise is not useful. If ours does not win, it keeps going.
+
+Use real assets from known good open sources that need no account - Unsplash or Pexels for photography, Google Fonts for type. If an asset exists, use it; never hand-code what a library already has. Stay inside one style. The critic fails any piece still running on stand-ins.
 
 /loop on each piece until the critic picks ours blind. Do not stop before that.
 
